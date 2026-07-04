@@ -1,0 +1,27 @@
+/* ════════════════════════════════════════════════════
+   00-variables.css — DESIGN TOKENS
+   Sirf yahan edit karo, puri website badal jayegi
+   ════════════════════════════════════════════════════ */
+:root {
+  --bg:         #05050F;
+  --bg-card:    #0D0D1A;
+  --bg-surface: #111128;
+  --border:     #1C1C35;
+  --border-h:   #3A3A70;
+  --purple:     #7C3AED;
+  --purple-m:   #8B5CF6;
+  --purple-l:   #A78BFA;
+  --purple-g:   rgba(124,58,237,0.25);
+  --orange:     #F97316;
+  --orange-d:   #EA6C0A;
+  --orange-g:   rgba(249,115,22,0.25);
+  --text-1:     #F0EFFF;
+  --text-2:     #9B9BB8;
+  --text-3:     #5A5A78;
+  --font-h:     'Bebas Neue', sans-serif;
+  --font-b:     'Inter', sans-serif;
+  --ease:       cubic-bezier(0.25,0.46,0.45,0.94);
+  --easeO:      cubic-bezier(0.16,1,0.3,1);
+  --easeI:      cubic-bezier(0.55,0,1,0.45);
+  --sec:        8rem;
+}

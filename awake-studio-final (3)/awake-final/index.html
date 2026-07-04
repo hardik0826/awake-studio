@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Awake Studio — Video · Web · Reels</title>
+  <meta name="description" content="Awake Studio — Premium Video Editing, Reel Editing & Web Development. Jaipur, India."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/00-variables.css"/>
+  <link rel="stylesheet" href="css/01-base.css"/>
+  <link rel="stylesheet" href="css/02-intro-nav-hero.css"/>
+  <link rel="stylesheet" href="css/03-sections.css"/>
+  <link rel="stylesheet" href="css/04-modals-responsive.css"/>
+  <link rel="stylesheet" href="css/hero-animation.css"/>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="is-loading">
+
+<!-- ══════════════════════════════════════════════════
+     PRELOADER — 0 se 100 counter
+     ══════════════════════════════════════════════════ -->
+<div id="preloader" class="preloader">
+  <div id="pre-count" class="preloader__counter">0</div>
+  <div class="preloader__bar-wrap">
+    <div id="pre-bar" class="preloader__bar"></div>
+  </div>
+  <div id="pre-logo" class="preloader__logo">AWAKE<span>.</span></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CUSTOM CURSOR
+     ══════════════════════════════════════════════════ -->
+<div id="cursor" class="cursor"></div>
+<div id="cursor-follower" class="cursor-follower"></div>
+
+<!-- ══════════════════════════════════════════════════
+     NAV
+     ══════════════════════════════════════════════════ -->
+<nav id="main-nav" class="nav">
+  <a href="#home" class="nav__logo">AWAKE<span>.</span></a>
+  <ul class="nav__links">
+    <li><a href="#services" class="nav__link">Services</a></li>
+    <li><a href="#work"     class="nav__link">Work</a></li>
+    <li><a href="#about"    class="nav__link">About</a></li>
+    <li><a href="#contact"  class="nav__link">Contact</a></li>
+  </ul>
+  <button class="nav__cta open-contact magnetic" data-strength="25">Start a Project</button>
+  <button id="hamburger" class="hamburger" aria-label="Menu"><span></span><span></span></button>
+</nav>
+
+<div id="mobile-menu" class="mobile-menu">
+  <div class="mobile-menu__inner">
+    <ul>
+      <li><a href="#services" class="mob-link">Services</a></li>
+      <li><a href="#work"     class="mob-link">Work</a></li>
+      <li><a href="#about"    class="mob-link">About</a></li>
+      <li><a href="#contact"  class="mob-link">Contact</a></li>
+    </ul>
+    <div class="mobile-menu__bottom">
+      <a href="#" class="dynamic-email" style="color:inherit">hello@awakestudio.in</a>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     HERO SECTION
+     ══════════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <!-- Three.js 3D scene renders here -->
+  <div id="hero-anim-root" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;"></div>
+  <div class="hero__noise"></div>
+  <div class="hero__content">
+    <div class="hero__eyebrow">
+      <span class="eyebrow-dot"></span>
+      <span>Creative Studio &bull; Jaipur, India</span>
+    </div>
+    <h1 class="hero__title">
+      <div class="title-line"><div class="line-inner">WE CREATE</div></div>
+      <div class="title-line title-line--stroke"><div class="line-inner">BRANDS THAT</div></div>
+      <div class="title-line title-line--orange"><div class="line-inner">MOVE PEOPLE</div></div>
+    </h1>
+    <p class="hero__sub">Video Editing &nbsp;&bull;&nbsp; Reel Editing &nbsp;&bull;&nbsp; Web Development</p>
+    <div class="hero__actions">
+      <a href="#work" class="btn-primary magnetic" data-strength="40">
+        <span>See Our Work</span><span>↓</span>
+      </a>
+      <!-- Watch Reel — opens Vimeo video from videos.js -->
+      <button id="reel-btn" class="btn-ghost magnetic" data-strength="25">
+        <span class="reel-ring">
+          <svg viewBox="0 0 24 24" width="14" fill="white"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+        <span>Watch Reel</span>
+      </button>
+    </div>
+  </div>
+  <div class="hero__stats">
+    <div class="hero__stat"><div class="s-num">200<span>+</span></div><div class="s-lbl">Projects</div></div>
+    <div class="hero__stat"><div class="s-num">50<span>+</span></div><div class="s-lbl">Clients</div></div>
+    <div class="hero__stat"><div class="s-num">10<span>M+</span></div><div class="s-lbl">Views</div></div>
+  </div>
+  <div class="hero__scroll">
+    <div class="scroll-line-anim"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track"><div class="marquee-inner">
+    <span>Video Editing <em>✦</em></span><span>Reel Editing <em>✦</em></span>
+    <span>Web Development <em>✦</em></span><span>Motion Graphics <em>✦</em></span>
+    <span>Color Grading <em>✦</em></span><span>UI/UX Design <em>✦</em></span>
+    <span>YouTube Edits <em>✦</em></span><span>Brand Films <em>✦</em></span>
+    <span>Video Editing <em>✦</em></span><span>Reel Editing <em>✦</em></span>
+    <span>Web Development <em>✦</em></span><span>Motion Graphics <em>✦</em></span>
+    <span>Color Grading <em>✦</em></span><span>UI/UX Design <em>✦</em></span>
+    <span>YouTube Edits <em>✦</em></span><span>Brand Films <em>✦</em></span>
+  </div></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SERVICES — 3 TABS
+     1. Video Editing
+     2. Reel Editing (Social Media ki jagah)
+     3. Web Development
+     ══════════════════════════════════════════════════ -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow reveal-up">What We Do</div>
+      <h2 class="sec-title reveal-up">THREE <span class="stroke-text">PILLARS</span></h2>
+    </div>
+    <div class="tabs">
+      <div class="tabs__nav">
+        <button class="tab-btn active" data-tab="video">
+          <span class="tbn">01</span><span class="tbl">Video Editing</span><span class="tba">→</span>
+        </button>
+        <button class="tab-btn" data-tab="reel">
+          <span class="tbn">02</span><span class="tbl">Reel Editing</span><span class="tba">→</span>
+        </button>
+        <button class="tab-btn" data-tab="web">
+          <span class="tbn">03</span><span class="tbl">Web Development</span><span class="tba">→</span>
+        </button>
+      </div>
+      <div class="tabs__content">
+
+        <!-- VIDEO EDITING -->
+        <div class="tab-panel active" data-panel="video">
+          <div class="tab-visual">
+            <div class="vis-box vis-video">
+              <div class="film-strip">
+                <div class="fs-frame fs-f1"></div><div class="fs-frame fs-f2"></div>
+                <div class="fs-frame fs-f3"></div><div class="fs-frame fs-f4"></div>
+              </div>
+              <div class="vis-play">
+                <svg viewBox="0 0 24 24" width="26" fill="white"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <div class="vis-label">AWAKE CUTS</div>
+              <div class="timeline-bar"><div class="tl-progress"><div class="tl-dot"></div></div></div>
+            </div>
+          </div>
+          <div class="tab-info">
+            <h3>Cinematic Video Editing</h3>
+            <p>From raw footage to scroll-stopping content. YouTube videos, brand films, ad creatives, documentaries — edited with precision, motion, and storytelling that makes people watch till the end.</p>
+            <ul class="feat-list">
+              <li>Long-Form YouTube Editing</li>
+              <li>Brand Films &amp; Documentaries</li>
+              <li>Color Grading &amp; Correction</li>
+              <li>Motion Graphics &amp; VFX</li>
+              <li>Podcast Video Production</li>
+              <li>High-Converting Ad Creatives</li>
+            </ul>
+            <div class="tab-cta">
+              <button class="btn-orange open-contact magnetic" data-strength="30">Get Started →</button>
+              <div class="turnaround">⚡ 48 Hour Turnaround</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REEL EDITING -->
+        <div class="tab-panel" data-panel="reel">
+          <div class="tab-visual">
+            <div class="vis-box vis-reel">
+              <div class="reel-grid">
+                <div class="reel-item">🔥<div class="reel-views">2.1M</div></div>
+                <div class="reel-item">🎬<div class="reel-views">890K</div></div>
+                <div class="reel-item">⚡<div class="reel-views">1.5M</div></div>
+                <div class="reel-item">🎯<div class="reel-views">430K</div></div>
+                <div class="reel-item">🚀<div class="reel-views">3.2M</div></div>
+                <div class="reel-item">💡<div class="reel-views">670K</div></div>
+              </div>
+              <div class="reel-metrics">
+                <div class="metric"><div class="m-val">8.7M+</div><div class="m-key">Views</div></div>
+                <div class="metric"><div class="m-val">94%</div><div class="m-key">Viral Rate</div></div>
+              </div>
+              <div class="vis-label">AWAKE REELS</div>
+            </div>
+          </div>
+          <div class="tab-info">
+            <h3>Viral Reel Editing</h3>
+            <p>Scroll-stopping Reels, Shorts, and TikToks that actually go viral. Trending transitions, animated captions, hook-first structure — engineered to maximize watch time and shares.</p>
+            <ul class="feat-list">
+              <li>Instagram Reels &amp; Stories</li>
+              <li>YouTube Shorts</li>
+              <li>TikTok Videos</li>
+              <li>Animated Captions &amp; Subtitles</li>
+              <li>Trending Transitions &amp; Effects</li>
+              <li>Hook-First Viral Structure</li>
+            </ul>
+            <div class="tab-cta">
+              <button class="btn-orange open-contact magnetic" data-strength="30">Get Started →</button>
+              <div class="turnaround">🔥 24 Hour Delivery</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEB DEVELOPMENT -->
+        <div class="tab-panel" data-panel="web">
+          <div class="tab-visual">
+            <div class="vis-box vis-web">
+              <div class="browser-chrome">
+                <div class="bc-dots"><span></span><span></span><span></span></div>
+                <div class="bc-url">awakestudio.in</div>
+              </div>
+              <div class="code-block">
+                <div class="code-line"><span class="c-kw">const</span> studio = <span class="c-str">'awake'</span>;</div>
+                <div class="code-line"><span class="c-kw">function</span> <span class="c-fn">buildAwesome</span>() {</div>
+                <div class="code-line">&nbsp;&nbsp;<span class="c-kw">return</span> <span class="c-fn">magic</span>();</div>
+                <div class="code-line">}</div>
+                <div class="code-line c-cur">█</div>
+              </div>
+              <div class="vis-label">AWAKE.DEV</div>
+            </div>
+          </div>
+          <div class="tab-info">
+            <h3>Pixel-Perfect Web Development</h3>
+            <p>Fast, animated, conversion-focused websites. From landing pages to full web apps — every pixel coded for performance, every interaction designed for impact.</p>
+            <ul class="feat-list">
+              <li>Landing Pages &amp; Portfolios</li>
+              <li>Business &amp; Agency Websites</li>
+              <li>E-Commerce Development</li>
+              <li>GSAP &amp; Three.js Animations</li>
+              <li>UI/UX Design &amp; Prototyping</li>
+              <li>SEO &amp; Performance Optimization</li>
+            </ul>
+            <div class="tab-cta">
+              <button class="btn-orange open-contact magnetic" data-strength="30">Get Started →</button>
+              <div class="turnaround">🚀 7-Day Delivery</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     PORTFOLIO
+     Card 0 = Vimeo 1040214550 (tumhara video)
+     Baki cards = videos.js mein link daalo
+     ══════════════════════════════════════════════════ -->
+<section class="work" id="work">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow reveal-up">Our Portfolio</div>
+      <h2 class="sec-title reveal-up">SELECTED <span class="stroke-text">WORKS</span></h2>
+    </div>
+    <div class="work-filters reveal-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="video">Video</button>
+      <button class="filter-btn" data-filter="reel">Reels</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+    </div>
+    <div class="work-grid">
+
+      <!-- CARD 0 — Tumhara Vimeo video (1040214550) -->
+      <div class="work-card wc-large" data-cat="video" data-vid="0">
+        <div class="wc-thumb wct1">
+          <div class="wc-overlay"><div class="wc-play">
+            <svg viewBox="0 0 24 24" fill="white" width="22"><path d="M8 5v14l11-7z"/></svg>
+          </div></div>
+          <div class="wc-video-badge">▶ Play</div>
+          <div class="wc-num">01</div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tag">Showreel</div>
+          <div class="wc-title">Awake Studio — Official Showreel</div>
+          <div class="wc-meta">Video · Reels · Web · All Services</div>
+        </div>
+      </div>
+
+      <!-- CARD 1 -->
+      <div class="work-card" data-cat="reel" data-vid="1">
+        <div class="wc-thumb wct2">
+          <div class="wc-overlay"><div class="wc-play">
+            <svg viewBox="0 0 24 24" fill="white" width="22"><path d="M8 5v14l11-7z"/></svg>
+          </div></div>
+          <div class="wc-video-badge">▶ Play</div>
+          <div class="wc-num">02</div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tag">Reel Edit</div>
+          <!-- 👇 Yahan apna project title daalo -->
+          <div class="wc-title">Brand Reel — Product Launch</div>
+          <div class="wc-meta">Instagram · 2M Views</div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="work-card" data-cat="web" data-vid="2">
+        <div class="wc-thumb wct3">
+          <div class="wc-overlay"><div class="wc-play">
+            <svg viewBox="0 0 24 24" fill="white" width="22"><path d="M8 5v14l11-7z"/></svg>
+          </div></div>
+          <div class="wc-video-badge">▶ Play</div>
+          <div class="wc-num">03</div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tag">Web Dev</div>
+          <div class="wc-title">NovaTech — Animated Website</div>
+          <div class="wc-meta">GSAP · Three.js · React</div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="work-card" data-cat="video" data-vid="3">
+        <div class="wc-thumb wct4">
+          <div class="wc-overlay"><div class="wc-play">
+            <svg viewBox="0 0 24 24" fill="white" width="22"><path d="M8 5v14l11-7z"/></svg>
+          </div></div>
+          <div class="wc-video-badge">▶ Play</div>
+          <div class="wc-num">04</div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tag">Video</div>
+          <div class="wc-title">Aura — Cinematic Brand Film</div>
+          <div class="wc-meta">Color Grade · VFX · Motion</div>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="work-card wc-large" data-cat="reel" data-vid="4">
+        <div class="wc-thumb wct5">
+          <div class="wc-overlay"><div class="wc-play">
+            <svg viewBox="0 0 24 24" fill="white" width="22"><path d="M8 5v14l11-7z"/></svg>
+          </div></div>
+          <div class="wc-video-badge">▶ Play</div>
+          <div class="wc-num">05</div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tag">Reel Edit</div>
+          <div class="wc-title">Drip — Fashion Reels Series</div>
+          <div class="wc-meta">TikTok · YouTube Shorts · 5M Views</div>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="work-card" data-cat="web" data-vid="5">
+        <div class="wc-thumb wct6">
+          <div class="wc-overlay"><div class="wc-play">
+            <svg viewBox="0 0 24 24" fill="white" width="22"><path d="M8 5v14l11-7z"/></svg>
+          </div></div>
+          <div class="wc-video-badge">▶ Play</div>
+          <div class="wc-num">06</div>
+        </div>
+        <div class="wc-info">
+          <div class="wc-tag">Web Dev</div>
+          <div class="wc-title">Zephyr — E-Commerce Store</div>
+          <div class="wc-meta">Webflow · Stripe · Animated</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about__bg-word">AWAKE</div>
+  <div class="container">
+    <div class="about__grid">
+      <div class="about__left">
+        <div class="sec-eyebrow reveal-up">About Us</div>
+        <h2 class="sec-title reveal-up">WE ARE <span class="stroke-text">AWAKE</span></h2>
+        <p class="about__para reveal-up">We are a Jaipur-based creative studio obsessed with making brands impossible to ignore. From cinematic video edits to blazing-fast websites and viral reels — we do it all, and we do it right.</p>
+        <p class="about__para reveal-up">Our team lives and breathes content. Every frame, every line of code — crafted with intent, taste, and a borderline unhealthy obsession with quality.</p>
+      </div>
+      <div class="about__stats">
+        <div class="stat-box reveal-up"><div class="sb-num" data-count="200">0</div><div class="sb-plus">+</div><div class="sb-label">Projects Delivered</div></div>
+        <div class="stat-box reveal-up"><div class="sb-num" data-count="50">0</div><div class="sb-plus">+</div><div class="sb-label">Happy Clients</div></div>
+        <div class="stat-box reveal-up"><div class="sb-num" data-count="10">0</div><div class="sb-plus">M+</div><div class="sb-label">Views Generated</div></div>
+        <div class="stat-box reveal-up"><div class="sb-num" data-count="4">0</div><div class="sb-plus">yr</div><div class="sb-label">In Business</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow reveal-up">How We Work</div>
+      <h2 class="sec-title reveal-up">SIMPLE <span class="stroke-text">PROCESS</span></h2>
+    </div>
+    <div class="process-steps">
+      <div class="ps reveal-left"><div class="ps-num">01</div><div class="ps-body"><h3>Discovery Call</h3><p>Quick call — brand, goals, audience, vision. No fluff, pure clarity and direction.</p></div><div class="ps-tag">Day 1</div></div>
+      <div class="ps reveal-left"><div class="ps-num">02</div><div class="ps-body"><h3>Strategy &amp; Plan</h3><p>Detailed roadmap — content plan, design direction, or edit style guide based on your needs.</p></div><div class="ps-tag">Day 1–2</div></div>
+      <div class="ps reveal-left"><div class="ps-num">03</div><div class="ps-body"><h3>Production</h3><p>Our team gets to work. Edits, designs, code — executed with precision. Progress updates throughout.</p></div><div class="ps-tag">Day 2–5</div></div>
+      <div class="ps reveal-left"><div class="ps-num">04</div><div class="ps-body"><h3>Deliver &amp; Grow</h3><p>Review, revise, launch. Unlimited revisions until it's perfect — then we do it again, faster.</p></div><div class="ps-tag">Day 5+</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow reveal-up">Client Love</div>
+      <h2 class="sec-title reveal-up">WHAT THEY <span class="stroke-text">SAY</span></h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>Awake Studio completely changed my content game. The edits are cinematic, fast, and always match my vibe. My views literally 3x'd in just two months.</p>
+        <div class="testi-author"><div class="testi-av">RK</div><div><div class="testi-name">Rahul Kapoor</div><div class="testi-role">YouTube Creator · 2.1M Subs</div></div><div class="testi-stars">★★★★★</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>Built our website in 7 days — fully animated, blazing fast, exactly what we envisioned. Conversions went up 40% in the first month. Genuinely shocked.</p>
+        <div class="testi-author"><div class="testi-av">PS</div><div><div class="testi-name">Priya Sharma</div><div class="testi-role">Founder · DriftWear Co.</div></div><div class="testi-stars">★★★★★</div></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-quote">"</div>
+        <p>My reels went from 5K views to 2M in 30 days after I switched to Awake. They understand what makes content go viral. Best investment for my brand.</p>
+        <div class="testi-author"><div class="testi-av">AM</div><div><div class="testi-name">Aryan Mehta</div><div class="testi-role">Content Creator · 500K Followers</div></div><div class="testi-stars">★★★★★</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <div class="cta-inner">
+      <div class="sec-eyebrow reveal-up" style="justify-content:center;margin-bottom:1.5rem">Let's Create Together</div>
+      <h2 class="cta-title reveal-up">READY TO<br><span class="stroke-text">WAKE UP</span><br>YOUR BRAND?</h2>
+      <p class="cta-sub reveal-up">We're taking on new clients. Let's make something your audience can't scroll past.</p>
+      <div class="cta-actions reveal-up">
+        <button class="btn-orange btn-large open-contact magnetic" data-strength="50">
+          <span>Start a Project</span><span>→</span>
+        </button>
+        <a href="#" class="btn-email dynamic-email">hello@awakestudio.in</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <div class="footer__logo">AWAKE<span>.</span></div>
+        <p>Video · Reels · Web</p>
+        <p class="dynamic-location">📍 Jaipur, Rajasthan, India</p>
+      </div>
+      <div class="footer__nav">
+        <div class="footer__col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Video Editing</a></li>
+            <li><a href="#services">Reel Editing</a></li>
+            <li><a href="#services">Web Development</a></li>
+            <li><a href="#services">Motion Graphics</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#work">Our Work</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h4>Social</h4>
+          <ul>
+            <li><a href="#" id="social-instagram">Instagram</a></li>
+            <li><a href="#" id="social-youtube">YouTube</a></li>
+            <li><a href="#" id="social-linkedin">LinkedIn</a></li>
+            <li><a href="#" id="social-behance">Behance</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Awake Studio. All rights reserved.</p>
+      <p>Made with ❤️ in Jaipur, India</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════
+     VIDEO MODAL — Card click karne par khulega
+     ══════════════════════════════════════════════════ -->
+<div id="video-modal" class="modal-overlay v-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <button id="video-close" class="v-modal__close">×</button>
+    <iframe id="video-iframe" src="" frameborder="0"
+      allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CONTACT MODAL — "Get Started" click karne par
+     Multi-step → Email generate → Gmail khulta hai
+     ══════════════════════════════════════════════════ -->
+<div id="contact-modal" class="modal-overlay c-modal">
+  <div class="modal-backdrop"></div>
+  <div class="modal-box">
+    <button id="contact-close" class="c-modal__close">×</button>
+    <div class="c-modal__progress">
+      <div id="modal-prog" class="c-modal__prog-bar" style="width:0%"></div>
+    </div>
+
+    <!-- STEP 1: Service -->
+    <div id="cm-step-1" class="c-step active">
+      <div class="c-step__icon">👋</div>
+      <div class="c-step-count">Step 1 of 3</div>
+      <h3>Kya chahiye tumhe?</h3>
+      <p>Sahi service choose karo</p>
+      <div class="c-options">
+        <button class="c-opt" data-val="Video Editing"><div class="c-opt__icon">🎬</div><span>Video Editing</span></button>
+        <button class="c-opt" data-val="Reel Editing"><div class="c-opt__icon">📱</div><span>Reel Editing</span></button>
+        <button class="c-opt" data-val="Web Development"><div class="c-opt__icon">💻</div><span>Web Development</span></button>
+        <button class="c-opt" data-val="Sab Kuch (All Services)"><div class="c-opt__icon">✨</div><span>Sab Kuch</span></button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Budget -->
+    <div id="cm-step-2" class="c-step">
+      <div class="c-step__icon">💰</div>
+      <div class="c-step-count">Step 2 of 3</div>
+      <h3>Budget kya hai?</h3>
+      <p>Rough idea do — koi judgment nahi</p>
+      <div class="c-options">
+        <button class="c-opt" data-val="₹5K–20K / Month"><span>₹5K–20K / month</span></button>
+        <button class="c-opt" data-val="₹20K–50K / Month"><span>₹20K–50K / month</span></button>
+        <button class="c-opt" data-val="₹50K+ / Month"><span>₹50K+ / month</span></button>
+        <button class="c-opt" data-val="Project-based (One Time)"><span>Project ke hisab se</span></button>
+      </div>
+      <button class="c-back" id="cm-back-2">← Back</button>
+    </div>
+
+    <!-- STEP 3: Details -->
+    <div id="cm-step-3" class="c-step">
+      <div class="c-step__icon">📝</div>
+      <div class="c-step-count">Step 3 of 3</div>
+      <h3>Apni details do</h3>
+      <p>Hum 24 ghante mein reply karenge</p>
+      <div class="c-form">
+        <input  id="cm-name"  type="text"   placeholder="Tumhara naam *"/>
+        <input  id="cm-phone" type="tel"    placeholder="Phone number *"/>
+        <input  id="cm-email" type="email"  placeholder="Email address (optional)"/>
+        <textarea id="cm-msg" placeholder="Project ke bare mein batao (optional)" rows="3"></textarea>
+        <button id="cm-submit" class="btn-orange c-submit">
+          <span>Email Generate Karo</span><span>→</span>
+        </button>
+      </div>
+      <button class="c-back" id="cm-back-3">← Back</button>
+    </div>
+
+    <!-- STEP 4: Email Preview + Send -->
+    <div id="cm-step-4" class="c-step c-success">
+      <div class="c-success__icon">📧</div>
+      <h3 id="cm-success-name">Email ready hai!</h3>
+      <p>Neeche email preview hai — Gmail button dabao, email seedha send ho jayegi</p>
+      <!-- Email preview box -->
+      <div id="email-preview-box" class="email-preview"></div>
+      <!-- Gmail open button -->
+      <a id="cm-gmail-btn" href="#" class="btn-orange" style="display:inline-flex;align-items:center;gap:.6rem;justify-content:center;width:100%;padding:1rem;margin-top:1rem;">
+        <span>Gmail Mein Kholo &amp; Send Karo</span><span>→</span>
+      </a>
+      <!-- Copy button -->
+      <button id="cm-copy-btn" class="c-success btn-copy" style="margin-top:.6rem;width:100%;padding:.7rem;background:var(--bg-surface);border:1px solid var(--border);color:var(--text-2);font-size:.75rem;letter-spacing:1px;text-transform:uppercase;font-family:var(--font-b);cursor:pointer;border-radius:4px;">
+        Copy Email Text
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     SCRIPTS — Sahi order mein
+     ══════════════════════════════════════════════════ -->
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<!-- Lenis + SplitType -->
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+<!-- Config (pehle load ho) -->
+<script src="js/config/sound-config.js"></script>
+<script src="js/config/settings.js"></script>
+<script src="js/config/videos.js"></script>
+<!-- Modules -->
+<script src="js/modules/core-modules.js"></script>
+<script src="js/modules/nav-work.js"></script>
+<script src="js/modules/reveal-contact.js"></script>
+<!-- New cinematic hero animation (ES module — needs importmap in <head>) -->
+<script type="module" src="js/modules/hero-animation-init.js"></script>
+<!-- Main (sabse last) -->
+<script src="js/core/main.js"></script>
+</body>
+</html>

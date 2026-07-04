@@ -1,0 +1,56 @@
+/**
+ * hero-animation.css
+ * All rules are scoped under .hero-anim-root so this can be dropped into an
+ * existing project without leaking styles onto other elements.
+ */
+
+.hero-anim-root {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #050505;
+  isolation: isolate;
+}
+
+.hero-anim-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+
+/* Static fallback: shown for prefers-reduced-motion or if WebGL init fails.
+   By default it's invisible (the WebGL canvas already renders a settled,
+   non-animated pose in that case) — this element exists as a hook you can
+   style with a poster image if you want a true no-JS/no-WebGL fallback. */
+.hero-anim-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  background: radial-gradient(ellipse at 50% 40%, #0d1220 0%, #050505 70%);
+}
+
+.hero-anim-fallback.is-static {
+  display: none; /* WebGL canvas already shows the static pose */
+}
+
+/* If a browser has no WebGL at all, add .no-webgl to hero-anim-root from
+   your init code and this fallback becomes visible with a subtle gradient
+   + optional poster image set via background-image inline style. */
+.hero-anim-root.no-webgl .hero-anim-canvas {
+  display: none;
+}
+.hero-anim-root.no-webgl .hero-anim-fallback {
+  display: block;
+}
+
+@media (max-width: 640px) {
+  .hero-anim-root {
+    height: 100svh;
+    min-height: 480px;
+  }
+}
